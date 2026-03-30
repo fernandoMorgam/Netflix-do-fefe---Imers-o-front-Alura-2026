@@ -1,0 +1,466 @@
+﻿*{
+  box-sizing: border-box; /* Define o modelo de box-sizing como border-box para todos os elementos, incluindo padding e borda na largura e altura total */
+}
+body{
+  margin:0; /* Remove a margem padrão */
+  min-height:100vh; /* Define a altura mínima como 100% da altura da viewport */
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; /* Define a família de fontes */
+  color:#ffffff; /* Define a cor do texto como branco */
+  background: radial-gradient(circle at 20% 20%, #222 0%, #000 55%, #000 100%); /* Aplica um gradiente radial como fundo */
+  background-attachment: fixed; /* Fixa o fundo para que não role com o conteúdo */
+}
+main{
+  min-height:100vh; /* Define a altura mínima como 100% da altura da viewport */
+  display:flex; /* Define o layout como flexbox */
+  align-items:center; /* Centraliza os itens verticalmente */
+  justify-content:center; /* Centraliza os itens horizontalmente */
+  padding:2rem; /* Adiciona padding de 2rem em todos os lados */
+  padding-top:2rem; /* Aumenta margem superior */
+}
+.profile-selection{
+  width:min(98vw,1024px); /* Define a largura como o mínimo entre 98% da viewport e 1024px */
+  text-align:center; /* Alinha o texto ao centro */
+}
+.profiles-container{
+  margin:0; /* Remove margem padrão do ul externo */
+  padding:0; /* Remove padding padrão do ul externo */
+  list-style:none; /* Remove marcador de lista */
+}
+.profiles-container > li{
+  margin:0; /* Remove margem do item externo */
+  padding:0;
+}
+.profile-selection h1{
+  margin:0 0 2.5rem; /* Remove margem superior e lateral, aumenta margem inferior para espaço maior */
+  font-size: clamp(1.7rem, 4vw, 3.2rem); /* Define o tamanho da fonte com clamp para responsividade */
+  letter-spacing: 0.12rem; /* Define o espaçamento entre letras */
+  font-weight:700; /* Define o peso da fonte como negrito */
+  color:#ffffff; /* Define a cor do texto como branco */
+  text-shadow: 0 2px 12px rgba(0,0,0,0.6); /* Adiciona sombra ao texto */
+}
+.profiles-list{
+  display:flex; /* Define o layout como flexbox */
+  gap:0.8rem; /* Ajusta espaço entre itens para proximidade confortável */
+  justify-content:center; /* Centraliza os itens horizontalmente */
+  flex-wrap:wrap; /* Permite que os itens quebrem para a próxima linha */
+  padding:0; /* Remove padding */
+  list-style:none; /* Remove estilo de lista */
+  margin:0; /* Remove margem */
+}
+.profiles-list > * {
+  flex:0 1 calc(20% - 0.64rem); /* 5 perfis em uma linha em telas grandes */
+  max-width: calc(20% - 0.64rem);
+}
+@media (max-width: 1024px){
+  .profiles-list{
+    gap:0.6rem; /* Gap menor em tablets */
+  }
+  .profiles-list > * {
+    flex:0 1 calc(33.33% - 0.4rem); /* 3 perfis por linha em tablets */
+    max-width: calc(33.33% - 0.4rem);
+  }
+}
+@media (max-width: 640px){
+  .profiles-list{
+    gap:0.5rem; /* Gap ainda menor em celulares */
+  }
+  .profiles-list > * {
+    flex:0 1 calc(50% - 0.25rem); /* 2 perfis por linha em mobile */
+    max-width: calc(50% - 0.25rem);
+  }
+}
+@media (max-width: 390px){
+  .profiles-list{
+    gap:0.4rem; /* Gap reduzido para iPhone SE */
+  }
+  .profiles-list > * {
+    flex:0 1 calc(50% - 0.2rem); /* Força 2 perfis por linha em iPhone SE */
+    max-width: calc(50% - 0.2rem);
+    width: calc(50% - 0.2rem);
+  }
+  .profile img{
+    width:110px; /* Reduz tamanho da imagem para iPhone SE */
+    height:110px;
+  }
+}
+.profile button,
+.profile a{
+  border:none; /* Remove borda */
+  outline:none; /* Remove contorno */
+  background: transparent; /* Define fundo transparente */
+  border-radius:0.6rem; /* Define raio da borda para arredondar cantos */
+  cursor:pointer; /* Define cursor como ponteiro */
+  transition: transform 0.22s ease, box-shadow 0.22s ease; /* Define transição suave para transform e box-shadow */
+  padding:0.25rem; /* Adiciona padding de 0.25rem */
+  text-decoration: none; /* Remove sublinhado */
+  color: inherit; /* Herda a cor do pai */
+  display: block; /* Display como bloco */
+}
+.profile button:hover,
+.profile button:focus-visible,
+.profile a:hover,
+.profile a:focus-visible{
+  transform: translateY(-0.2rem) scale(1.23); /* Translada e escala o botão no hover/foco */
+  box-shadow:0 12px 24px rgba(0,0,0,0.55); /* Adiciona sombra ao botão */
+}
+.profile figure{
+  margin:0; /* Remove margem */
+  border-radius:0.8rem; /* Define raio da borda para arredondar cantos */
+  overflow:hidden; /* Esconde conteúdo que ultrapassa os limites */
+  border:2px solid rgba(255,255,255,0.13); /* Adiciona borda sólida semi-transparente */
+  background:linear-gradient(180deg, rgba(255,255,255,0.05), rgba(0,0,0,0.4)); /* Aplica gradiente linear como fundo */
+}
+.profile img{
+  width:170px; /* Define largura da imagem */
+  height:170px; /* Define altura da imagem */
+  object-fit:cover; /* Ajusta a imagem para cobrir o contêiner mantendo proporção */
+  display:block; /* Define display como bloco */
+  transition: filter 0.3s ease; /* Define transição suave para filtro */
+}
+.profile button:hover img,
+.profile button:focus-visible img,
+.profile a:hover img,
+.profile a:focus-visible img{
+  filter: brightness(1.02) contrast(1.05); /* Ajusta brilho e contraste da imagem no hover/foco */
+}
+.profile figcaption{
+  color:#ffffff; /* Define cor do texto como branco */
+  font-size:1rem; /* Define tamanho da fonte */
+  margin-top:0.55rem; /* Adiciona margem superior */
+  padding:0.35rem 0.6rem; /* Adiciona padding vertical e horizontal */
+  background:rgba(0,0,0,0.55); /* Define fundo semi-transparente */
+  border-radius:0.45rem; /* Define raio da borda para arredondar cantos */
+  font-weight:600; /* Define peso da fonte */
+  letter-spacing:0.04rem; /* Define espaçamento entre letras */
+}
+/* Desktop grande: 5 perfis em uma linha */
+@media (min-width: 1200px){
+  .profile img{
+    width:200px; /* Aumenta tamanho da imagem em telas grandes */
+    height:200px;
+  }
+  .profiles-list{
+    gap:1.5rem; /* Aumenta gap em telas grandes */
+  }
+  .profile-selection h1{
+    font-size: clamp(2rem, 3vw, 4rem); /* Aumenta tamanho da fonte em telas grandes */
+  }
+}
+/* Tablet: 3 perfis em uma linha */
+@media (min-width: 769px) and (max-width: 1199px){
+  .profile img{
+    width:150px; /* Ajusta tamanho da imagem para tablets */
+    height:150px;
+  }
+  .profiles-list{
+    gap:0.8rem; /* Ajusta gap para tablets */
+  }
+}
+/* Mobile pequeno: 2 perfis em uma linha */
+@media (max-width: 768px){
+  main{
+    padding:1rem; /* Reduz padding em tablets */
+  }
+  .profile img{
+    width:130px; /* Reduz tamanho da imagem em telas menores */
+    height:130px;
+  }
+  .profiles-list{
+    gap:0.6rem; /* Gap menor em tablets */
+  }
+}
+@media (max-width: 480px){
+  main{
+    padding:0.5rem; /* Reduz ainda mais padding em móveis pequenos */
+  }
+  .profile-selection h1{
+    font-size: clamp(1.5rem, 5vw, 2.5rem); /* Ajusta tamanho da fonte para móveis */
+    margin-bottom:2.5rem; /* Aumenta margem inferior para mais espaço entre título e perfis */
+  }
+  .profile img{
+    width:120px; /* Reduz tamanho da imagem para móveis */
+    height:120px;
+  }
+  .profiles-list{
+    gap:1rem; /* Aumenta gap entre perfis para mais espaço */
+  }
+  .profile figcaption{
+    font-size:0.9rem; /* Reduz tamanho da fonte da legenda */
+    padding:0.25rem 0.4rem; /* Ajusta padding da legenda */
+  }
+  #netflix-brand{
+    font-size:1.2rem; /* Reduz tamanho da fonte da logo */
+    left:0.5rem; /* Ajusta posição esquerda */
+    top:0.5rem; /* Ajusta posição topo */
+  }
+}
+@media (max-width: 390px){
+  .profiles-list{
+    gap:0.4rem; /* Gap reduzido para iPhone SE */
+  }
+  .profiles-list > li{
+    flex:0 1 calc(50% - 0.2rem); /* Força 2 perfis por linha em iPhone SE */
+    max-width: calc(50% - 0.2rem);
+    width: calc(50% - 0.2rem);
+  }
+  .profile img{
+    width:110px; /* Reduz tamanho da imagem para iPhone SE */
+    height:110px;
+  }
+}
+.manage-profiles{
+  margin-top:1.5rem; /* Espaço acima da linha de texto */
+  color:#ffffff; /* Cor do texto */
+  font-size:0.95rem; /* Tamanho de fonte levemente menor */
+  cursor:pointer; /* Cursor pointer para indicar ação clicável */
+  text-decoration:none; /* Remove sublinhado */
+  padding:0.55rem 0.9rem; /* Espaço interno da caixa */
+  border:1px solid rgba(255,255,255,0.55); /* Borda leve ao redor */
+  border-radius:0.45rem; /* Cantos arredondados */
+  background:rgba(255,255,255,0.06); /* Fundo suave da caixa */
+  display:inline-block; /* Caixa do tamanho do conteúdo */
+  transition: color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.manage-profiles:hover{
+  color:#ffffff; /* Cor mais clara ao passar mouse */
+  transform: translateY(-1px); /* Levanta sutilmente no hover */
+  box-shadow:0 6px 18px rgba(0,0,0,0.24); /* Sombra no hover */
+  background:rgba(255,255,255,0.15); /* Fundo um pouco mais claro ao passar */
+}
+@media (max-width: 640px) {
+  .manage-profiles{
+    margin-top:2rem; /* Mais espaço em telas menores */
+    font-size:0.9rem;
+  }
+}
+
+/* ===== PERFIL ADICIONAR ===== */
+
+.profile-add {
+  display: contents; /* Faz o li ser invisível, apenas passa o button para o flexbox */
+}
+
+.add-profile-btn {
+  border:none; /* Remove borda */
+  outline:none; /* Remove contorno */
+  background: transparent; /* Define fundo transparente */
+  border-radius:0.6rem; /* Define raio da borda */
+  cursor:pointer; /* Cursor pointer */
+  transition: transform 0.22s ease, box-shadow 0.22s ease; /* Transição suave */
+  padding:0.25rem; /* Padding */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.add-profile-btn:hover,
+.add-profile-btn:focus-visible {
+  transform: translateY(-0.2rem) scale(1.23); /* Escala no hover */
+  box-shadow: 0 12px 24px rgba(0,0,0,0.55); /* Sombra */
+}
+
+.add-icon {
+  width: 170px; /* Largura igual aos perfis */
+  height: 170px; /* Altura igual aos perfis */
+  border-radius: 0.8rem; /* Arredonda cantos */
+  border: 2px solid rgba(255,255,255,0.13); /* Borda */
+  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(0,0,0,0.4)); /* Gradiente */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem; /* Tamanho grande do + */
+  color: rgba(255,255,255,0.6); /* Cor semi-transparente */
+  transition: all 0.3s ease;
+}
+
+.add-profile-btn:hover .add-icon,
+.add-profile-btn:focus-visible .add-icon {
+  color: rgba(255,255,255,0.9); /* Ícone mais visível */
+  background: linear-gradient(180deg, rgba(255,255,255,0.15), rgba(0,0,0,0.5)); /* Fundo mais claro */
+}
+
+.profile-add figcaption {
+  color: rgba(255,255,255,0.8); /* Cor do texto */
+  font-size: 1rem; /* Tamanho da fonte */
+  margin-top: 0.55rem; /* Margem superior */
+  padding: 0.35rem 0.6rem; /* Padding */
+  background: rgba(0,0,0,0.55); /* Fundo */
+  border-radius: 0.45rem; /* Cantos arredondados */
+  font-weight: 600; /* Peso da fonte */
+  letter-spacing: 0.04rem; /* Espaçamento */
+}
+
+/* Responsivo para diferentes telas */
+@media (min-width: 1200px) {
+  .add-icon {
+    width: 200px;
+    height: 200px;
+    font-size: 4rem;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1199px) {
+  .add-icon {
+    width: 150px;
+    height: 150px;
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .add-icon {
+    width: 130px;
+    height: 130px;
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .add-icon {
+    width: 110px;
+    height: 110px;
+    font-size: 2rem;
+  }
+}
+
+/* ===== TEMA DARK/LIGHT MODE ===== */
+
+/* Light Mode (padrão) */
+html[data-theme="light"] {
+  --bg-primary: linear-gradient(circle at 20% 20%, #f5f5f5 0%, #ffffff 55%, #ffffff 100%);
+  --bg-secondary: #ffffff;
+  --text-primary: #000000;
+  --text-secondary: #000000;
+  --border-color: rgba(0, 0, 0, 0.1);
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --figure-border: rgba(0, 0, 0, 0.13);
+  --figure-bg: linear-gradient(180deg, rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.4));
+  --figcaption-bg: rgba(0, 0, 0, 0.1);
+}
+
+/* Dark Mode */
+html[data-theme="dark"] {
+  --bg-primary: radial-gradient(circle at 20% 20%, #222 0%, #000 55%, #000 100%);
+  --bg-secondary: #1a1a1a;
+  --text-primary: #ffffff;
+  --text-secondary: #ffffff;
+  --border-color: rgba(255, 255, 255, 0.13);
+  --shadow-color: rgba(0, 0, 0, 0.55);
+  --figure-border: rgba(255, 255, 255, 0.13);
+  --figure-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.4));
+  --figcaption-bg: rgba(0, 0, 0, 0.55);
+}
+
+/* Aplicar variáveis aos elementos */
+body {
+  background: var(--bg-primary) !important;
+  background-attachment: fixed;
+}
+
+.profile-selection h1,
+.manage-profiles {
+  color: var(--text-primary);
+}
+
+.profile figure {
+  border-color: var(--figure-border);
+  background: var(--figure-bg);
+}
+
+.profile figcaption {
+  color: var(--text-secondary);
+  background: var(--figcaption-bg);
+}
+
+.manage-profiles {
+  border-color: var(--border-color);
+  color: var(--text-primary);
+  background: rgba(0, 0, 0, 0.06);
+}
+
+html[data-theme="light"] .manage-profiles {
+  background: rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme="light"] .manage-profiles:hover {
+  background: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+html[data-theme="dark"] .manage-profiles:hover {
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+}
+
+/* Estilos do Add Profile para light mode */
+html[data-theme="light"] .add-icon {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.02), rgba(0, 0, 0, 0.08));
+  border-color: rgba(0, 0, 0, 0.15);
+  color: rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme="light"] .add-profile-btn:hover .add-icon,
+html[data-theme="light"] .add-profile-btn:focus-visible .add-icon {
+  color: rgba(0, 0, 0, 0.8);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.15));
+}
+
+html[data-theme="light"] .profile-add figcaption {
+  color: rgba(0, 0, 0, 0.8);
+  background: rgba(0, 0, 0, 0.08);
+}
+
+/* Estilo do Botão Theme Toggle */
+.theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-size: 1.3rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 12px var(--shadow-color);
+  transform: translateY(-2px);
+}
+
+.theme-toggle:active {
+  transform: translateY(0);
+}
+
+html[data-theme="light"] .theme-toggle {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.15);
+}
+
+html[data-theme="light"] .theme-toggle:hover {
+  background: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 480px) {
+  .theme-toggle {
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 2.2rem;
+    height: 2.2rem;
+    font-size: 1.1rem;
+  }
+}
